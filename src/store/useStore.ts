@@ -4,7 +4,7 @@ import { api } from '../lib/api'
 
 const DEFAULT_BACKGROUND: Background = { source: 'default', url: null, credit: null }
 
-export type BoardView = 'all' | 'workspace' | 'favorites'
+export type BoardView = 'all' | 'workspace' | 'favorites' | 'news'
 
 type LinkInput = { title: string; url: string; categoryId: string | null }
 type CategoryInput = { name: string; color: PaletteKey }
