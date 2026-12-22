@@ -6,13 +6,8 @@ import { SearchBar } from './SearchBar'
 import { CategoryFilter } from './CategoryFilter'
 import { LinkGrid } from './LinkGrid'
 import { Footer } from './Footer'
-import { LinkFormModal } from './modals/LinkFormModal'
-import { CategoryFormModal } from './modals/CategoryFormModal'
-import { SettingsFab } from './SettingsFab'
 import { LiquidRail } from './LiquidRail'
 import { NewsWall } from './news/NewsWall'
-import { NewsFormModal } from './news/NewsFormModal'
-import { GroupsPanel } from './admin/GroupsPanel'
 
 export function Board() {
   const load = useStore((s) => s.load)
@@ -48,11 +43,6 @@ export function Board() {
       </div>
 
       <LiquidRail />
-      <CategoryFormModal />
-      <NewsFormModal />
-      <GroupsPanel />
-      <LinkFormModal />
-      <SettingsFab />
     </>
   )
 }

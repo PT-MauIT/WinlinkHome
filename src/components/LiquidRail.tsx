@@ -1,5 +1,7 @@
-import { Home6, Grid, Star, DirectNotification2 } from 'reicon-react'
+import { Home6, Grid, Star, DirectNotification2, Shield } from 'reicon-react'
 import { useStore } from '../store/useStore'
+import { useAuth } from '../store/useAuth'
+import { useUI } from '../store/useUI'
 
 /** Liquid-glass navigation rail pinned to the left edge, vertically centered.
  *  Top item is the Parque Tempisque logo, followed by the view switches and
@@ -7,6 +9,8 @@ import { useStore } from '../store/useStore'
 export function LiquidRail() {
   const view = useStore((s) => s.view)
   const setView = useStore((s) => s.setView)
+  const isAdmin = useAuth((s) => s.user?.role === 'admin')
+  const setScreen = useUI((s) => s.setScreen)
 
   const goto = (v: 'all' | 'workspace' | 'favorites' | 'news') => {
     setView(v)
@@ -38,6 +42,17 @@ export function LiquidRail() {
         <RailButton label="Workspace" icon={Grid} active={view === 'workspace'} onClick={() => goto('workspace')} />
         <RailButton label="Favoritos" icon={Star} active={view === 'favorites'} onClick={() => goto('favorites')} />
         <RailButton label="Noticias" icon={DirectNotification2} active={view === 'news'} onClick={() => goto('news')} />
+
+        {isAdmin && (
+          <>
+            <div className="my-0.5 h-px w-7 bg-white/10" />
+            <RailButton
+              label="Administración"
+              icon={Shield}
+              onClick={() => setScreen('admin')}
+            />
+          </>
+        )}
       </div>
     </nav>
   )
