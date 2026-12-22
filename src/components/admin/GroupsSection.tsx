@@ -1,12 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Plus, Trash } from 'reicon-react'
-import { Modal } from '../ui/Modal'
-import { useUI } from '../../store/useUI'
 import { useGroups } from '../../store/useGroups'
 
-export function GroupsPanel() {
-  const open = useUI((s) => s.groupsPanelOpen)
-  const close = useUI((s) => s.closeGroupsPanel)
+export function GroupsSection() {
   const groups = useGroups((s) => s.groups)
   const users = useGroups((s) => s.users)
   const load = useGroups((s) => s.load)
@@ -16,8 +12,8 @@ export function GroupsPanel() {
   const [name, setName] = useState('')
 
   useEffect(() => {
-    if (open) void load()
-  }, [open, load])
+    void load()
+  }, [load])
 
   const add = async () => {
     const n = name.trim()
@@ -32,7 +28,7 @@ export function GroupsPanel() {
   }
 
   return (
-    <Modal open={open} onClose={close} title="Grupos y usuarios">
+    <div className="space-y-5">
       {/* groups */}
       <section className="mb-5">
         <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
@@ -125,6 +121,6 @@ export function GroupsPanel() {
           })}
         </div>
       </section>
-    </Modal>
+    </div>
   )
 }
