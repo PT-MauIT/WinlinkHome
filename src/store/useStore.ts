@@ -14,6 +14,7 @@ interface Store {
   links: LinkItem[] // workspace (admin-managed)
   groupLinks: GroupLinks[]
   favorites: LinkItem[] // per-user
+  myGroupIds: string[] // groups the current user belongs to (home parity for admin/member)
   activeCategoryId: string | null
   activeDept: string | null
   query: string
@@ -49,6 +50,7 @@ export const useStore = create<Store>((set, get) => ({
   links: [],
   groupLinks: [],
   favorites: [],
+  myGroupIds: [],
   activeCategoryId: null,
   activeDept: null,
   query: '',
@@ -63,6 +65,7 @@ export const useStore = create<Store>((set, get) => ({
       links: state.links,
       groupLinks: state.groupLinks ?? [],
       favorites: state.favorites,
+      myGroupIds: state.user.groups?.map((g) => g.id) ?? [],
       background: state.background ?? DEFAULT_BACKGROUND,
       loaded: true,
     })

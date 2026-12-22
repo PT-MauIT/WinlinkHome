@@ -10,6 +10,7 @@ export function LinkGrid() {
   const links = useStore((s) => s.links)
   const favorites = useStore((s) => s.favorites)
   const groupLinks = useStore((s) => s.groupLinks)
+  const myGroupIds = useStore((s) => s.myGroupIds)
   const categories = useStore((s) => s.categories)
   const activeCategoryId = useStore((s) => s.activeCategoryId)
   const query = useStore((s) => s.query)
@@ -38,6 +39,14 @@ export function LinkGrid() {
   const showWorkspace = view === 'all' || view === 'workspace'
   const showFavorites = view === 'all' || view === 'favorites'
 
+  // El server le da al admin todos los departamentos con enlaces (los necesita
+  // la consola); el home solo muestra los departamentos del usuario actual,
+  // sea admin o miembro, para que ambos vean exactamente lo mismo.
+  const myGroupLinks = useMemo(
+    () => groupLinks.filter((gl) => myGroupIds.includes(gl.group.id)),
+    [groupLinks, myGroupIds],
+  )
+
   return (
     <div className="space-y-9">
       {showWorkspace && (
@@ -53,12 +62,12 @@ export function LinkGrid() {
         />
       )}
 
-      {showWorkspace && groupLinks.some((gl) => filterList(gl.links).length > 0) && (
+      {showWorkspace && myGroupLinks.some((gl) => filterList(gl.links).length > 0) && (
         <div className="space-y-9">
           <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
             De mis grupos
           </p>
-          {groupLinks.map((gl) => {
+          {myGroupLinks.map((gl) => {
             const items = filterList(gl.links)
             if (items.length === 0) return null
             return (

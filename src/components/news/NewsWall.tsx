@@ -1,19 +1,32 @@
-import { useEffect } from 'react'
+import { useEffect, useMemo } from 'react'
 import { DirectNotification2 } from 'reicon-react'
 import { useNews } from '../../store/useNews'
+import { useStore } from '../../store/useStore'
 
 const fmtDate = (ms: number) =>
   new Date(ms).toLocaleDateString('es', { day: 'numeric', month: 'short', year: 'numeric' })
 
-/** Muro de noticias de lectura — mismo contenido para admin y miembros. */
+/** Muro de noticias de lectura — mismo contenido para admin y miembros.
+ *  El server le da al admin todas las noticias (las necesita NewsSection, en
+ *  la consola, para gestionarlas); acá se filtra a lo que vería un miembro:
+ *  generales + las de los grupos propios. */
 export function NewsWall() {
-  const items = useNews((s) => s.items)
+  const allItems = useNews((s) => s.items)
   const loaded = useNews((s) => s.loaded)
   const load = useNews((s) => s.load)
+  const myGroupIds = useStore((s) => s.myGroupIds)
 
   useEffect(() => {
     void load()
   }, [load])
+
+  const items = useMemo(
+    () =>
+      allItems.filter(
+        (n) => n.audience === 'general' || (n.groupId !== null && myGroupIds.includes(n.groupId)),
+      ),
+    [allItems, myGroupIds],
+  )
 
   if (items.length === 0) {
     return (

@@ -19,7 +19,7 @@ type Section =
   | { kind: 'background' }
 
 const navItem = (active: boolean) =>
-  `rounded-xl px-2.5 py-2 text-sm transition ${
+  `rounded-xl px-2.5 py-2 text-left text-sm transition ${
     active
       ? 'bg-white/10 font-semibold text-white'
       : 'text-slate-300 hover:bg-white/[0.06]'
@@ -63,9 +63,9 @@ export function AdminConsole() {
   }
 
   return (
-    <div className="flex min-h-screen bg-[#0c0e13] text-slate-100">
+    <div className="flex h-screen flex-col overflow-hidden bg-[#0c0e13] text-slate-100 md:flex-row">
       {/* Sidebar */}
-      <div className="flex w-64 shrink-0 flex-col gap-6 border-r border-white/10 p-5">
+      <div className="flex w-full shrink-0 flex-col gap-6 overflow-y-auto border-b border-white/10 p-5 md:h-full md:w-64 md:border-b-0 md:border-r">
         <button
           onClick={() => setScreen('home')}
           className="flex items-center gap-2 self-start text-sm text-slate-400 transition hover:text-slate-200"
@@ -150,7 +150,7 @@ export function AdminConsole() {
       </div>
 
       {/* Panel derecho */}
-      <div className="flex-1 overflow-y-auto p-8">
+      <div className="flex-1 overflow-y-auto p-5 sm:p-8">
         {(section.kind === 'dept' || section.kind === 'workspace') && (
           <LinksPane
             title={section.kind === 'workspace' ? 'Workspace global' : groups.find((g) => g.id === section.id)?.name ?? ''}
