@@ -11,11 +11,13 @@ interface LinkModalState {
 }
 
 interface UIStore {
+  screen: 'home' | 'admin'
   linkModal: LinkModalState
   categoryModalOpen: boolean
   newsFormOpen: boolean
-  newsPanelOpen: boolean
   groupsPanelOpen: boolean
+
+  setScreen: (s: 'home' | 'admin') => void
 
   openAddLink: (kind: LinkKind, prefillUrl?: string, presetGroupIds?: string[]) => void
   openEditLink: (kind: LinkKind, id: string) => void
@@ -26,19 +28,19 @@ interface UIStore {
 
   openNewsForm: () => void
   closeNewsForm: () => void
-  openNewsPanel: () => void
-  closeNewsPanel: () => void
 
   openGroupsPanel: () => void
   closeGroupsPanel: () => void
 }
 
 export const useUI = create<UIStore>((set) => ({
+  screen: 'home',
   linkModal: { open: false, editId: null, prefillUrl: '', kind: 'favorite', presetGroupIds: [] },
   categoryModalOpen: false,
   newsFormOpen: false,
-  newsPanelOpen: false,
   groupsPanelOpen: false,
+
+  setScreen: (s) => set({ screen: s }),
 
   openAddLink: (kind, prefillUrl = '', presetGroupIds = []) =>
     set({ linkModal: { open: true, editId: null, prefillUrl, kind, presetGroupIds } }),
@@ -52,8 +54,6 @@ export const useUI = create<UIStore>((set) => ({
 
   openNewsForm: () => set({ newsFormOpen: true }),
   closeNewsForm: () => set({ newsFormOpen: false }),
-  openNewsPanel: () => set({ newsPanelOpen: true }),
-  closeNewsPanel: () => set({ newsPanelOpen: false }),
 
   openGroupsPanel: () => set({ groupsPanelOpen: true }),
   closeGroupsPanel: () => set({ groupsPanelOpen: false }),

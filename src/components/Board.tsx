@@ -6,17 +6,13 @@ import { SearchBar } from './SearchBar'
 import { CategoryFilter } from './CategoryFilter'
 import { LinkGrid } from './LinkGrid'
 import { Footer } from './Footer'
-import { LinkFormModal } from './modals/LinkFormModal'
-import { CategoryFormModal } from './modals/CategoryFormModal'
-import { SettingsFab } from './SettingsFab'
 import { LiquidRail } from './LiquidRail'
-import { NewsPanel } from './news/NewsPanel'
-import { NewsFormModal } from './news/NewsFormModal'
-import { GroupsPanel } from './admin/GroupsPanel'
+import { NewsWall } from './news/NewsWall'
 
 export function Board() {
   const load = useStore((s) => s.load)
   const loaded = useStore((s) => s.loaded)
+  const view = useStore((s) => s.view)
 
   useEffect(() => {
     void load()
@@ -26,10 +22,16 @@ export function Board() {
     <>
       <div className="mx-auto flex min-h-screen max-w-5xl flex-col gap-7 px-5 py-8 sm:px-8 sm:py-10">
         <Header />
-        <SearchBar />
-        <CategoryFilter />
+        {view !== 'news' && (
+          <>
+            <SearchBar />
+            <CategoryFilter />
+          </>
+        )}
         <main className="flex-1">
-          {loaded ? (
+          {view === 'news' ? (
+            <NewsWall />
+          ) : loaded ? (
             <LinkGrid />
           ) : (
             <div className="flex justify-center py-16">
@@ -41,12 +43,6 @@ export function Board() {
       </div>
 
       <LiquidRail />
-      <CategoryFormModal />
-      <NewsPanel />
-      <NewsFormModal />
-      <GroupsPanel />
-      <LinkFormModal />
-      <SettingsFab />
     </>
   )
 }

@@ -1,18 +1,13 @@
 import { useState } from 'react'
 import { Check, Pen, Plus, Trash } from 'reicon-react'
-import { Modal } from '../ui/Modal'
 import { useStore } from '../../store/useStore'
-import { useUI } from '../../store/useUI'
 import { PALETTE, PALETTE_KEYS, colorOf } from '../../lib/colors'
 import type { PaletteKey } from '../../types'
 
 const field =
   'w-full rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 outline-none transition focus:border-white/25'
 
-export function CategoryFormModal() {
-  const open = useUI((s) => s.categoryModalOpen)
-  const close = useUI((s) => s.closeCategoryModal)
-
+export function CategoriesSection() {
   const categories = useStore((s) => s.categories)
   const addCategory = useStore((s) => s.addCategory)
   const updateCategory = useStore((s) => s.updateCategory)
@@ -43,7 +38,7 @@ export function CategoryFormModal() {
   }
 
   return (
-    <Modal open={open} onClose={close} title="Categorías">
+    <div className="space-y-4">
       {/* existing categories */}
       {categories.length > 0 && (
         <ul className="mb-4 space-y-1.5">
@@ -129,6 +124,6 @@ export function CategoryFormModal() {
           </button>
         </div>
       </div>
-    </Modal>
+    </div>
   )
 }
