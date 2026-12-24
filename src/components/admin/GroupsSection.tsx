@@ -98,9 +98,20 @@ export function GroupsSection() {
                   </span>
                 </div>
                 {isAdmin ? (
-                  <p className="mt-2.5 text-xs text-slate-500">
-                    Los administradores gestionan todos los departamentos desde la consola y no pertenecen a grupos.
-                  </p>
+                  <div className="mt-2.5 flex items-center justify-between gap-2">
+                    <p className="text-xs text-slate-500">
+                      Los administradores gestionan todos los departamentos desde la consola y no pertenecen a grupos.
+                    </p>
+                    {current.length > 0 && (
+                      <button
+                        onClick={() => void setUserGroups(u.id, [])}
+                        className="shrink-0 rounded-full border border-white/10 bg-white/[0.02] px-2.5 py-1 text-xs text-slate-400 transition hover:bg-red-500/15 hover:text-red-300"
+                        title="Quita las membresías de grupo heredadas de antes de este cambio"
+                      >
+                        Quitar grupos
+                      </button>
+                    )}
+                  </div>
                 ) : (
                   groups.length > 0 && (
                     <div className="mt-2.5 flex flex-wrap gap-1.5">
