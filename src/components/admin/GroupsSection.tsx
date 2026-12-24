@@ -76,9 +76,10 @@ export function GroupsSection() {
         <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
           Usuarios
         </h3>
-        <div className="max-h-[38vh] space-y-2.5 overflow-y-auto pr-1">
+        <div className="space-y-2.5">
           {users.map((u) => {
             const current = u.groups.map((g) => g.id)
+            const isAdmin = u.role === 'admin'
             return (
               <div key={u.id} className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
                 <div className="flex items-center justify-between gap-2">
@@ -88,7 +89,7 @@ export function GroupsSection() {
                   </div>
                   <span
                     className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] ${
-                      u.role === 'admin'
+                      isAdmin
                         ? 'bg-emerald-400/15 text-emerald-300'
                         : 'bg-white/[0.06] text-slate-400'
                     }`}
@@ -96,25 +97,31 @@ export function GroupsSection() {
                     {u.role}
                   </span>
                 </div>
-                {groups.length > 0 && (
-                  <div className="mt-2.5 flex flex-wrap gap-1.5">
-                    {groups.map((g) => {
-                      const on = current.includes(g.id)
-                      return (
-                        <button
-                          key={g.id}
-                          onClick={() => toggle(u.id, current, g.id)}
-                          className={`rounded-full border px-2.5 py-1 text-xs transition ${
-                            on
-                              ? 'border-emerald-400/30 bg-emerald-400/15 text-emerald-200'
-                              : 'border-white/10 bg-white/[0.02] text-slate-400 hover:bg-white/[0.06]'
-                          }`}
-                        >
-                          {g.name}
-                        </button>
-                      )
-                    })}
-                  </div>
+                {isAdmin ? (
+                  <p className="mt-2.5 text-xs text-slate-500">
+                    Los administradores gestionan todos los departamentos desde la consola y no pertenecen a grupos.
+                  </p>
+                ) : (
+                  groups.length > 0 && (
+                    <div className="mt-2.5 flex flex-wrap gap-1.5">
+                      {groups.map((g) => {
+                        const on = current.includes(g.id)
+                        return (
+                          <button
+                            key={g.id}
+                            onClick={() => toggle(u.id, current, g.id)}
+                            className={`rounded-full border px-2.5 py-1 text-xs transition ${
+                              on
+                                ? 'border-emerald-400/30 bg-emerald-400/15 text-emerald-200'
+                                : 'border-white/10 bg-white/[0.02] text-slate-400 hover:bg-white/[0.06]'
+                            }`}
+                          >
+                            {g.name}
+                          </button>
+                        )
+                      })}
+                    </div>
+                  )
                 )}
               </div>
             )
