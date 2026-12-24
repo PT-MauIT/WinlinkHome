@@ -272,11 +272,13 @@ export async function getUserGroups(userId) {
 }
 
 export async function setUserGroups(userId, groupIds) {
+  const { rows: userRows } = await pool.query('SELECT role FROM users WHERE id = $1', [userId])
+  const isAdmin = userRows[0]?.role === 'admin'
   const client = await pool.connect()
   try {
     await client.query('BEGIN')
     await client.query('DELETE FROM user_groups WHERE user_id = $1', [userId])
-    for (const gid of groupIds) {
+    for (const gid of isAdmin ? [] : groupIds) {
       await client.query(
         'INSERT INTO user_groups (user_id, group_id) VALUES ($1, $2) ON CONFLICT DO NOTHING',
         [userId, gid],
